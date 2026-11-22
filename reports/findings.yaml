@@ -1,0 +1,55 @@
+
+leaking_column:
+  status: confirmed
+  column: litres_from_tank_dip_next_day
+  evidence:
+    - Column is absent from holdout_features.csv
+    - Correlation with litres_per_day is approximately 0.2943
+  action: Exclude from model features
+
+unit_mixup:
+  status: under_investigation
+  column: trucks_passing
+  evidence:
+    - Training mean is approximately 995
+    - Later dataset mean is approximately 1885
+    - Later dataset maximum is 2906 compared with 2000 in training
+  action: Investigate possible unit difference; do not modify values without confirmation
+
+sentinel_value:
+  status: confirmed
+  column: highway_distance_km
+  value: -999
+  occurrences_in_original_train: 50
+  action: Replace with missing values and impute during model training
+
+duplicate_rows:
+  status: confirmed
+  extra_duplicate_rows: 30
+  action: Remove exact duplicate rows
+
+stuck_sensor:
+  status: not_detected
+  method: Consecutive identical readings after sorting by date
+  threshold: 5
+  evidence: No runs of five or more identical readings detected
+  action: No values removed; further investigation requires station-level identifiers
+
+target_typos:
+  status: strong_evidence
+  column: litres_per_day
+  suspicious_records: 15
+  evidence:
+    - All 15 original target values exceed 50000
+    - Target to tank-dip ratios range approximately from 9.53 to 10.28
+  action: Divide confirmed suspicious training targets by 10
+
+spelling_variants:
+  status: not_detected
+  columns:
+    - ownership
+    - zone
+  evidence:
+    - No visible spelling or whitespace variants in either dataset
+    - Zone capitalization differs between datasets
+  action: Standardize categorical text to lowercase
