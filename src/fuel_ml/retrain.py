@@ -4,7 +4,7 @@ import joblib, mlflow, numpy as np, pandas as pd
 from mlflow.tracking import MlflowClient
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
-
+# Return a default fallback value when no threshold or override is supplied.
 def _default_estimator(random_state=42):
     return RandomForestRegressor(n_estimators=200, random_state=random_state, n_jobs=-1)
 
@@ -12,7 +12,7 @@ def prepare_retrain_splits(cleaned_train_df, later_df, *, date_col='date', retra
     sl = later_df.sort_values(date_col).reset_index(drop=True)
     idx = max(1, min(int(len(sl)*retrain_fraction), len(sl)-1))
     return pd.concat([cleaned_train_df, sl.iloc[:idx]], ignore_index=True), sl.iloc[idx:]
-
+# Compare v1 and v2 MAE on the last 30 days and log results and artifacts to MLflow.
 def promote_to_champion_if_qualified(*, v1_model, v2_model, eval_last_30_df, target_col='litres_per_day', promotion_threshold=0.10, experiment_name='MP206_Fuel_Sales', registered_model_name='fuel-sales-regressor', v2_artifact_path='artifacts/model_v2.joblib', champion_artifact_path='artifacts/model_champion.joblib'):
     y = eval_last_30_df[target_col].to_numpy(dtype='float64')
     m1 = float(mean_absolute_error(y, np.asarray(v1_model.predict(eval_last_30_df), dtype='float64')))
