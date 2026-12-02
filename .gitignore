@@ -18,3 +18,5 @@ venv/
 
 # DVC cache
 .dvc/cache/
+
+logs/
