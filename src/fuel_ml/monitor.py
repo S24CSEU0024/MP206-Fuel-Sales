@@ -1,10 +1,10 @@
-import json, logging
+﻿import json, logging
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 import numpy as np, pandas as pd
 from sklearn.metrics import mean_absolute_error
-
+# Configure a JSON-formatted logger once and avoid duplicate handlers on repeated calls.
 def get_prediction_logger(logger_name='fuel_ml.predictions', log_file=None):
     logger = logging.getLogger(logger_name)
     logger.setLevel(logging.INFO)
