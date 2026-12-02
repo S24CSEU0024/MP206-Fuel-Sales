@@ -3,13 +3,13 @@
 import pandas as pd
 import numpy as np
 
-
+# Run data-quality checks on training data (df) against the holdout set for leakage and unit issues.
 def audit_data(df, holdout):
     print("\n========== DATASET INFORMATION ==========")
     print("Shape:", df.shape)
     print("\nMissing values:")
     print(df.isnull().sum())
-
+# 1. LEAKING COLUMN: columns in training data that are absent from holdout may leak future/target info.
     # 1. LEAKING COLUMN
     print("\n========== 1. LEAKAGE ==========")
     missing_from_holdout = [
